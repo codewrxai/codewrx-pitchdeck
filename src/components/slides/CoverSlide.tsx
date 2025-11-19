@@ -57,11 +57,13 @@ export function CoverSlide({ logoVerticalOffset = 0, headerVerticalOffset = 0 }:
       <div className="absolute inset-0 flex items-center justify-center">
         <div 
           className="text-center text-white z-10 transition-transform duration-300 ease-in-out"
-          style={{ transform: `translateY(${headerVerticalOffset}px)` }}
+          style={{ transform: `translateY(${headerVerticalOffset + 30}px)` }}
         >
-          <p className="text-2xl font-medium text-white/90 max-w-4xl mx-auto text-[16px]">
-           Agentic AI to Publish and Build Modern 3D Games on the Web
-          </p>
+          <div className="bg-black/40 backdrop-blur-sm rounded-xl px-6 py-3 border border-white/10 shadow-lg">
+            <p className="text-2xl font-semibold max-w-4xl mx-auto leading-relaxed" style={{ color: '#FFFFFF' }}>
+              Leveraging AI to Accelerate Porting and Building Games in Unity for the Web
+            </p>
+          </div>
         </div>
       </div>
     </div>

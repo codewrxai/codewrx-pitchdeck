@@ -14,7 +14,7 @@ const teamMembers = [
     image: ziadImage,
     linkedin: 'https://www.linkedin.com/in/ziadseirafi/',
     bio: 'An entrepreneur at the nexus of where technology and creativity meet, Ziad founded Cosmic Forces which developed multiple Goosebumps games in partnership with Sony Studios and released worldwide on digital platforms: Nintendo Switch, PlayStation, Xbox, PC, Mobile, and Oculus VR.',
-    achievement: '🏆 Oscar Academy VFX nominations and wins',
+    achievement: '🏆 Oscar Academy VFX team nominations and wins',
     details: 'The Golden Compass, Alice in Wonderland, Pirates of the Caribbean',
     color: 'chart-1'
   },
@@ -57,8 +57,8 @@ export function TeamSlide() {
   return (
     <div className="space-y-10">
       <div className="text-center space-y-4">
-        <h2 className="text-4xl font-bold tracking-tight">Team</h2>
-        <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+        <h2 className="text-6xl font-black tracking-tight mb-4 codewrx-text-gradient drop-shadow-lg">Team</h2>
+        <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-medium">
           The CODEWRX founding team has strong expertise in both Game Development and AI Research & Development
         </p>
       </div>

@@ -1,109 +1,72 @@
-import { Card } from "../ui/card";
+import { Mail, Globe, Rocket } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
-import techBackground from 'figma:asset/ea405a08b36491b403ec6878f119c5f1d4c8e8e6.png';
-import codewrxLogo from 'figma:asset/2934990ad377e54580e1e33a3657213c122de545.png';
-import { useState } from 'react';
 
-interface ContactSlideProps {
-  logoSize?: number; // Logo size in pixels
-  logoVerticalOffset?: number; // Vertical offset in pixels (negative = up, positive = down)
-  logoHorizontalOffset?: number; // Horizontal offset in pixels (negative = left, positive = right)
-}
-
-export function ContactSlide({ 
-  logoSize = 96, // Default 96px (w-24 h-24)
-  logoVerticalOffset = 0, 
-  logoHorizontalOffset = 0 
-}: ContactSlideProps) {
-  const [backgroundLoaded, setBackgroundLoaded] = useState(false);
-  const [logoLoaded, setLogoLoaded] = useState(false);
-
+export function ContactSlide() {
   return (
-    <div className="aspect-[3/2] rounded-2xl relative overflow-hidden" style={{ backgroundColor: '#2F2C5D' }}>
-      {/* Layer 1: Background Image */}
-      <div className="absolute inset-0">
-        {!backgroundLoaded && (
-          <div className="absolute inset-0 bg-gradient-to-br from-chart-1/10 via-chart-2/5 to-chart-4/10 animate-pulse"></div>
-        )}
-        <ImageWithFallback
-          src={techBackground}
-          alt="AI Technology Background"
-          className={`w-full h-full object-cover transition-opacity duration-500 ${backgroundLoaded ? 'opacity-100' : 'opacity-0'}`}
-          onLoad={() => setBackgroundLoaded(true)}
-          loading="eager"
-        />
+    <div className="w-full h-full flex flex-col justify-center items-center px-12 py-8">
+      {/* Main heading */}
+      <div className="mb-12" style={{ transform: 'translateY(-50px)' }}>
+        <h1 className="font-black tracking-tight text-center text-white drop-shadow-2xl" style={{ fontSize: '2rem', lineHeight: '1.1' }}>
+          Transform your game development workflow with CodeWRX AI
+        </h1>
       </div>
-
-      {/* Layer 2: Background Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
-
-      {/* Layer 3: Independent Logo Layer */}
-      <div className="absolute inset-0 flex items-start justify-center pt-16">
-        <div 
-          className="transition-transform duration-300 ease-in-out"
-          style={{ 
-            transform: `translate(${logoHorizontalOffset}px, ${logoVerticalOffset}px)`,
-            width: `${logoSize}px`,
-            height: `${logoSize}px`
-          }}
-        >
-          {!logoLoaded && (
-            <div className="w-full h-full mobile-contact-logo codewrx-gradient rounded-full flex items-center justify-center shadow-xl animate-pulse">
-              <div className="text-white text-lg mobile-contact-text font-bold opacity-50">
-                CODEWRX
-              </div>
-            </div>
-          )}
-          <ImageWithFallback
-            src={codewrxLogo}
-            alt="CODEWRX Logo"
-            className={`w-full h-full mobile-contact-logo object-contain transition-opacity duration-500 ${logoLoaded ? 'opacity-100' : 'opacity-0'}`}
-            onLoad={() => setLogoLoaded(true)}
-            loading="eager"
-          />
-        </div>
-      </div>
-
-      {/* Layer 4: Content Layer */}
-      <div className="absolute inset-0 flex items-center justify-center text-white">
-        <div className="relative z-10 text-center space-y-8 px-12 py-16 mt-12">
-          <div className="space-y-6">
-            {/* Space for logo is handled by independent layer above */}
-            <div className="space-y-4 mt-16">
-              <h2 className="text-3xl font-semibold">
-                Ready to Transform Game Development?
-              </h2>
-              <p className="text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
-                Join us in revolutionizing how games are built and deployed on the web
-              </p>
-            </div>
+      
+      {/* Call-to-action card with enhanced styling */}
+      <div 
+        className="rounded-2xl p-12 max-w-4xl w-full bg-gradient-to-br from-chart-1/20 via-chart-4/15 to-chart-2/10 shadow-2xl border-2 border-chart-1/30 backdrop-blur-sm relative overflow-hidden"
+        style={{
+          boxShadow: '0 20px 60px rgba(93, 94, 207, 0.5), 0 0 40px rgba(111, 249, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+        }}
+      >
+        {/* Animated glow effect */}
+        <div className="absolute inset-0 bg-gradient-to-br from-chart-1/10 via-transparent to-chart-2/10 animate-pulse"></div>
+        
+        {/* Content */}
+        <div className="relative z-10">
+          {/* Logo */}
+          <div className="mb-6 flex justify-center">
+            <ImageWithFallback
+              src="https://codewrx-images.s3.us-west-1.amazonaws.com/Artboard+1%400.5x-logo-text.png"
+              alt="CODEWRX Logo"
+              className="h-16 w-auto object-contain drop-shadow-lg"
+            />
           </div>
           
-          <Card className="max-w-2xl mx-auto p-6 bg-white/10 backdrop-blur-md border-white/20 text-white">
-            <div className="space-y-6">
-              <h3 className="text-xl font-semibold">Contact Information</h3>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-1">
-                  <div className="text-white/70 text-sm">Email</div>
-                  <div className="text-white font-medium">codewrxai@gmail.com</div>
-                </div>
-                <div className="space-y-1">
-                  <div className="text-white/70 text-sm">Website</div>
-                  <a 
-                    href="https://www.codewrxai.com/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-white font-medium hover:text-white/80 transition-colors duration-200 underline decoration-white/30 hover:decoration-white/60"
-                  >
-                    codewrxai.com
-                  </a>
-                </div>
-              </div>
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <div className="w-12 h-12 rounded-full flex items-center justify-center codewrx-gradient shadow-lg">
+              <Rocket className="w-6 h-6 text-white" />
             </div>
-          </Card>
+            <h3 className="text-4xl font-black text-white text-center">
+              Schedule a Demo
+            </h3>
+          </div>
           
-          <div className="pt-6 text-white/70">
-            <p className="text-base">CODEWRX, CO. • September 2025 • Confidential, Do Not Share</p>
+          <div className="space-y-6">
+            <a 
+              href="mailto:codewrxai@gmail.com"
+              className="flex items-center justify-start gap-6 transition-all hover:scale-[1.03] text-white hover:text-chart-2 group px-6 py-4 rounded-xl hover:bg-white/5"
+            >
+              <div 
+                className="w-16 h-16 rounded-full flex items-center justify-center codewrx-gradient-purple shadow-xl group-hover:shadow-2xl transition-all flex-shrink-0 group-hover:scale-110"
+              >
+                <Mail className="w-8 h-8 text-white" />
+              </div>
+              <span className="text-2xl font-bold">codewrxai@gmail.com</span>
+            </a>
+            
+            <a 
+              href="https://www.codewrxai.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-start gap-6 transition-all hover:scale-[1.03] text-white hover:text-chart-2 group px-6 py-4 rounded-xl hover:bg-white/5"
+            >
+              <div 
+                className="w-16 h-16 rounded-full flex items-center justify-center codewrx-gradient shadow-xl group-hover:shadow-2xl transition-all flex-shrink-0 group-hover:scale-110"
+              >
+                <Globe className="w-8 h-8 text-white" />
+              </div>
+              <span className="text-2xl font-bold">www.codewrxai.com</span>
+            </a>
           </div>
         </div>
       </div>

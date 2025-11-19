@@ -1,5 +1,8 @@
 export { CoverSlide } from './CoverSlide';
+export { SolutionPromiseSlide } from './SolutionPromiseSlide';
 export { ProductPromiseSlide } from './ProductPromiseSlide';
+export { SolutionSlide } from './SolutionSlide';
+export { DevelopersSlide } from './DevelopersSlide';
 export { GlobalMarketSlide } from './GlobalMarketSlide';
 export { BusinessModelSlide } from './BusinessModelSlide';
 export { PricingSlide } from './PricingSlide';

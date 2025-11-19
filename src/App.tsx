@@ -7,21 +7,16 @@ import cdwrxLogoSpin from "./assets/cdwrx-logo-spin.png";
 
 // Direct imports from individual files
 import { CoverSlide } from './components/slides/CoverSlide';
-import { ProblemSlide } from './components/slides/ProblemSlide';
-import { SolutionSlide } from './components/slides/SolutionSlide';
-import { ProductPromiseSlide } from './components/slides/ProductPromiseSlide';
-import { ProductSlide } from './components/slides/ProductSlide';
-import { GlobalMarketSlide } from './components/slides/GlobalMarketSlide';
-import { BusinessModelSlide } from './components/slides/BusinessModelSlide';
-import { PricingSlide } from './components/slides/PricingSlide';
-import { TractionSlide } from './components/slides/TractionSlide';
-import { CompetitiveLandscapeSlide } from './components/slides/CompetitiveLandscapeSlide';
+import { SolutionPromiseSlide } from './components/slides/SolutionPromiseSlide';
 import { DemosSlide } from './components/slides/DemosSlide';
+import { DevelopersSlide } from './components/slides/DevelopersSlide';
+import { SolutionSlide } from './components/slides/SolutionSlide';
 import { TeamSlide } from './components/slides/TeamSlide';
-import { PlatformFeesComparisonSlide } from './components/slides/PlatformFeesComparisonSlide';
-import { FundraisingSlide } from './components/slides/FundraisingSlide';
-import { ProductRoadmapSlide } from './components/slides/ProductRoadmapSlide';
 import { ContactSlide } from './components/slides/ContactSlide';
+
+// Kept for reference - original slides 2 and 3
+// import { SolutionSlide } from './components/slides/SolutionSlide';
+// import { ProductPromiseSlide } from './components/slides/ProductPromiseSlide';
 
 export default function CODEWRXInvestorPitch() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -37,29 +32,24 @@ export default function CODEWRXInvestorPitch() {
       headerVerticalOffset: 40  // Negative moves up, positive moves down
     },
     {
-      id: 'problem',
-      title: 'Problem',
-      subtitle: 'The Game Development Crisis',
-      component: ProblemSlide
+      id: 'solution-promise',
+      title: 'CodeWRX Agentic AI',
+      subtitle: 'Unity to BabylonJS Web Game Conversion',
+      component: SolutionPromiseSlide
     },
-    {
-      id: 'solution',
-      title: 'Solution',
-      subtitle: 'AI-Powered Game Development',
-      component: SolutionSlide
-    },
-    {
-      id: 'product-promise',
-      title: 'Product Promise',
-      subtitle: 'Develop, Port and Deploy Web Games with AI Speed',
-      component: ProductPromiseSlide
-    },
-    {
-      id: 'product',
-      title: 'Product',
-      subtitle: 'CodeWRX Hub - Beautiful 3D Games Platform',
-      component: ProductSlide
-    },
+    // Original slides 2 and 3 kept for reference:
+    // {
+    //   id: 'solution',
+    //   title: 'Solution',
+    //   subtitle: 'AI-Powered Game Development',
+    //   component: SolutionSlide
+    // },
+    // {
+    //   id: 'product-promise',
+    //   title: 'Product Promise',
+    //   subtitle: 'Develop, Port and Deploy Web Games with AI Speed',
+    //   component: ProductPromiseSlide
+    // },
     {
       id: 'demos',
       title: 'Demos',
@@ -67,40 +57,16 @@ export default function CODEWRXInvestorPitch() {
       component: DemosSlide
     },
     {
-      id: 'global-market',
-      title: 'Global Web Browser Market Size',
-      subtitle: 'Massive Growth Opportunity',
-      component: GlobalMarketSlide
+      id: 'developers',
+      title: 'Developer Resources',
+      subtitle: 'Get Started Building',
+      component: DevelopersSlide
     },
     {
-      id: 'business-model-detailed',
-      title: 'Business Model - B2C & B2B',
-      subtitle: 'Free to Start, Revenue Share Success',
-      component: BusinessModelSlide
-    },
-    {
-      id: 'pricing',
-      title: 'Pricing',
-      subtitle: 'Scalable Revenue Model',
-      component: PricingSlide
-    },
-    {
-      id: 'platform-fees',
-      title: 'Platform Fees Comparison',
-      subtitle: 'Industry-Low Platform Fees',
-      component: PlatformFeesComparisonSlide
-    },
-    {
-      id: 'traction-detailed',
-      title: 'Traction',
-      subtitle: 'Early Adoption & Market Validation',
-      component: TractionSlide
-    },
-    {
-      id: 'competitive-landscape',
-      title: 'Competitive Landscape',
-      subtitle: 'Market Position & Opportunity',
-      component: CompetitiveLandscapeSlide
+      id: 'solution',
+      title: 'Our Solution',
+      subtitle: 'AI-Powered Game Conversion',
+      component: SolutionSlide
     },
     {
       id: 'team-detailed',
@@ -109,26 +75,10 @@ export default function CODEWRXInvestorPitch() {
       component: TeamSlide
     },
     {
-      id: 'fundraising',
-      title: 'Fundraising',
-      subtitle: 'Raising $1.5M Pre-Seed',
-      component: FundraisingSlide
-    },
-    {
-      id: 'product-roadmap',
-      title: 'Product Roadmap',
-      subtitle: 'Strategic Development Plan',
-      component: ProductRoadmapSlide
-    },
-    {
       id: 'contact',
-      title: 'Thank You',
-      subtitle: 'Questions & Discussion',
-      component: ContactSlide,
-      // Logo positioning and sizing controls:
-      logoSize: 400,             // Logo size in pixels
-      logoVerticalOffset: -80,   // Negative moves up, positive moves down
-      logoHorizontalOffset: 0    // Negative moves left, positive moves right
+      title: 'Contact',
+      subtitle: 'Get in Touch',
+      component: ContactSlide
     }
   ];
 
@@ -148,36 +98,23 @@ export default function CODEWRXInvestorPitch() {
     switch (slideId) {
       case 'cover':
         return 'relative'; // Cover slide handles its own background
-      case 'problem':
-        return 'codewrx-bg-problem';
-      case 'solution':
-        return 'codewrx-bg-solution';
-      case 'product-promise':
-        return 'bg-gradient-to-br from-chart-1/6 via-primary/4 to-chart-4/6';
-      case 'product':
-        return 'codewrx-bg-product';
-      case 'global-market':
-        return 'bg-gradient-to-br from-chart-2/6 via-chart-3/4 to-chart-5/6';
-      case 'business-model-detailed':
-        return 'bg-gradient-to-br from-chart-3/5 via-chart-1/4 to-secondary/8';
-      case 'pricing':
-        return 'bg-gradient-to-br from-chart-5/5 via-chart-1/5 to-chart-3/4';
-      case 'traction-detailed':
-        return 'bg-gradient-to-br from-chart-4/6 via-chart-2/4 to-primary/5';
-      case 'competitive-landscape':
-        return 'bg-gradient-to-br from-chart-1/6 via-chart-2/4 to-chart-4/5';
+      case 'solution-promise':
+        return ''; // Using inline style for custom color
       case 'demos':
         return 'bg-gradient-to-br from-chart-1/7 via-chart-4/5 to-chart-2/6';
+      case 'developers':
+        return 'bg-gradient-to-br from-chart-4/6 via-chart-1/5 to-chart-2/6';
+      case 'solution':
+        return 'bg-gradient-to-br from-chart-1/6 via-chart-3/4 to-chart-4/5';
       case 'team-detailed':
         return 'bg-gradient-to-br from-chart-2/5 via-chart-5/4 to-chart-1/6';
-      case 'platform-fees':
-        return 'bg-gradient-to-br from-chart-3/6 via-chart-4/4 to-primary/5';
-      case 'fundraising':
-        return 'bg-gradient-to-br from-primary/6 via-chart-5/5 to-chart-3/4';
-      case 'product-roadmap':
-        return 'bg-gradient-to-br from-chart-4/5 via-chart-1/6 to-chart-2/4';
       case 'contact':
-        return 'relative'; // Contact slide handles its own background
+        return 'bg-gradient-to-br from-chart-1/5 via-chart-3/4 to-chart-2/5';
+      // Original backgrounds kept for reference:
+      // case 'solution':
+      //   return 'codewrx-bg-solution';
+      // case 'product-promise':
+      //   return 'bg-gradient-to-br from-chart-1/6 via-primary/4 to-chart-4/6';
       default:
         return 'bg-gradient-to-br from-secondary/8 via-primary/4 to-chart-1/5';
     }
@@ -192,13 +129,6 @@ export default function CODEWRXInvestorPitch() {
       return {
         logoVerticalOffset: currentSlideData.logoVerticalOffset || 0,
         headerVerticalOffset: currentSlideData.headerVerticalOffset || 0
-      };
-    }
-    if (currentSlideData.id === 'contact') {
-      return {
-        logoSize: currentSlideData.logoSize || 96,
-        logoVerticalOffset: currentSlideData.logoVerticalOffset || 0,
-        logoHorizontalOffset: currentSlideData.logoHorizontalOffset || 0
       };
     }
     return {};
@@ -223,7 +153,7 @@ export default function CODEWRXInvestorPitch() {
                   <span className="codewrx-text-gradient">CODEWRX</span>
                 </div>
                 <span className="text-muted-foreground">•</span>
-                <span className="text-lg font-medium text-foreground">Investor Pitch</span>
+                <span className="text-lg font-medium text-foreground">Demo</span>
               </div>
             </div>
             <div className="flex items-center gap-3 px-4 py-2 bg-background/50 backdrop-blur-sm rounded-lg border">
@@ -239,14 +169,17 @@ export default function CODEWRXInvestorPitch() {
       <main className="pt-24">
         {/* Slide Content - 3:2 Aspect Ratio Container */}
         <div className="max-w-6xl mx-auto px-6 py-8">
-          <div className={`aspect-[3/2] p-8 rounded-2xl slide-container ${getSlideBackground(currentSlideData.id)}`}>
+          <div 
+            className={`aspect-[3/2] ${currentSlideData.id === 'solution-promise' || currentSlideData.id === 'contact' ? 'p-12' : 'p-8'} rounded-2xl slide-container ${getSlideBackground(currentSlideData.id)} ${currentSlideData.id === 'solution-promise' || currentSlideData.id === 'contact' ? 'overflow-hidden' : ''}`}
+            style={(currentSlideData.id === 'solution-promise' || currentSlideData.id === 'contact') ? { backgroundColor: '#2A2342' } : {}}
+          >
             <CurrentSlideComponent {...getSlideProps()} />
           </div>
         </div>
 
-        {/* Navigation Controls */}
-        <div className="max-w-6xl mx-auto px-6 py-6 navigation-controls">
-          <div className="flex items-center justify-between">
+        {/* Navigation Controls and Indicators */}
+        <div className="max-w-6xl mx-auto px-6 pb-12 pt-0">
+          <div className="navigation-controls flex items-center justify-between mb-1">
             <Button 
               variant="outline" 
               onClick={prevSlide}
@@ -273,11 +206,9 @@ export default function CODEWRXInvestorPitch() {
               <ChevronRight className="w-4 h-4" />
             </Button>
           </div>
-        </div>
 
-        {/* Slide Indicators */}
-        <div className="max-w-6xl mx-auto px-6 pb-12 slide-indicators">
-          <div className="flex justify-center gap-2">
+          {/* Slide Indicators */}
+          <div className="slide-indicators flex justify-center gap-2">
             {slides.map((_, index) => (
               <button
                 key={index}
