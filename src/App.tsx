@@ -650,8 +650,9 @@ function Ask() {
 
 function Close() {
   return (
-    <div className="slide cover">
-      <img className="cover-bg" src="/media/game-apex-drive.jpg" alt="" />
+    <div className="slide cover close">
+      <img className="cover-bg cover-bg-desktop" src="/media/game-apex-drive.jpg" alt="" />
+      <img className="cover-bg cover-bg-mobile" src="/media/close-mobile.jpg" alt="" loading="lazy" />
       <div className="cover-shade" />
       <div className="cover-body">
         <img className="cover-logo small" src={logo} alt="" />

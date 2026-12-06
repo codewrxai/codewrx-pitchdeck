@@ -467,3 +467,14 @@ html:has(.mobile-deck), body:has(.mobile-deck) { overflow: auto; height: auto; }
 .cover-bg-mobile { display: none; }
 .mobile-deck .cover-bg-desktop { display: none; }
 .mobile-deck .cover-bg-mobile { display: block; object-position: 62% 30%; }
+/* closing slide on phones: text up top, the car in a band along the bottom */
+.mobile-deck .close { justify-content: flex-start; padding-top: 56px; min-height: 100svh; }
+.mobile-deck .close .cover-bg-mobile {
+  top: auto; bottom: 0; height: 46%; object-fit: cover; object-position: 50% 100%;
+}
+.mobile-deck .close .cover-shade {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 54%, rgba(7,8,26,.6) 66%, rgba(7,8,26,0) 85%);
+}
+.mobile-deck .close .cover-body { padding-bottom: 46vh; }
+.mobile-deck .close .contact .dot { display: none; }
+.mobile-deck .close .contact > div:last-child { display: flex; flex-direction: column; gap: 4px; }
