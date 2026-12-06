@@ -29,13 +29,10 @@ function Footer({ n, total }: { n: number; total: number }) {
 function Cover() {
   return (
     <div className="slide cover">
-      <img className="cover-bg" src="/media/still-47.jpg" alt="" />
+      <img className="cover-bg" src="/media/game-vector-play.jpg" alt="" />
       <div className="cover-shade" />
       <div className="cover-body">
-        <img className="cover-logo" src={logo} alt="CodeWRX logo" />
-        <h1>
-          <span className="grad">CodeWRX</span>
-        </h1>
+        <img className="wordmark" src="/media/logo-wordmark.png" alt="CodeWRX" />
         <p className="cover-tag">Prompt-to-game.</p>
         <p className="cover-sub">
           Anyone can make real 3D multiplayer games that play instantly in a web browser.
@@ -90,6 +87,58 @@ function Demo() {
         characters are trademarks of Nintendo; CodeWRX is not affiliated with Nintendo. The demo is
         not distributed publicly.
       </p>
+    </div>
+  );
+}
+
+function Platform() {
+  return (
+    <div className="slide">
+      <Kicker>The platform</Kicker>
+      <h2>Chat on the left. A playable game on the right.</h2>
+      <div className="platform-grid">
+        <div className="shot-frame">
+          <img src="/media/ui-build.jpg" alt="CodeWRX game builder: chat beside a live game preview" />
+        </div>
+        <ul className="ticks small">
+          <li>Describe the game. Agents build it while you watch it run live</li>
+          <li>Code, Diff and Preview tabs, so every change is visible and editable</li>
+          <li>Starter templates: arcade racing, third-person adventure, first-person explorer, physics playground</li>
+          <li>Import a chat, a folder or a Git repo, and keep building</li>
+          <li>Media, Share and Deploy built in</li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function Games() {
+  return (
+    <div className="slide">
+      <Kicker>Made with CodeWRX</Kicker>
+      <h2>Original games, built by prompting on the platform</h2>
+      <div className="games-grid">
+        <figure className="game">
+          <div className="pair">
+            <img src="/media/game-apex-title.jpg" alt="Apex Sunday title screen" />
+            <img src="/media/game-apex-drive.jpg" alt="Apex Sunday gameplay" />
+          </div>
+          <figcaption>
+            <b>Apex Sunday</b>
+            <span>1970s-poster-style time-trial racer: drifting, boost, lap timing, menus and garage</span>
+          </figcaption>
+        </figure>
+        <figure className="game">
+          <div className="pair">
+            <img src="/media/game-vector-title.jpg" alt="Vector Riot title screen" />
+            <img src="/media/game-vector-play.jpg" alt="Vector Riot gameplay" />
+          </div>
+          <figcaption>
+            <b>Vector Riot</b>
+            <span>Neon top-down twin-stick shooter: 10 waves, ship inertia, dash and shields</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   );
 }
@@ -153,8 +202,8 @@ function Solution() {
         </ul>
       </div>
       <div className="split-media">
-        <img src="/media/still-22.jpg" alt="Track intro from the CodeWRX demo" />
-        <img src="/media/still-1.jpg" alt="Character select screen from the CodeWRX demo" />
+        <img src="/media/ui-home.jpg" alt="CodeWRX home: Build a 3D web game" />
+        <img src="/media/ui-code.jpg" alt="CodeWRX code view with the generated TypeScript" />
       </div>
     </div>
   );
@@ -448,6 +497,15 @@ function Team() {
       ],
     },
     {
+      name: "Habib Abi-Rached",
+      role: "Co-founder & CTO",
+      lines: [
+        "Ph.D. in Computer Engineering & Science: stereo-vision navigation in 3D worlds",
+        "Machine learning, computer vision and 3D graphics at GE Research & Development",
+        "Led the team behind GE's digital twin technology. Also NASA and Ford",
+      ],
+    },
+    {
       name: "Mackey Kinard",
       role: "Co-founder & Lead Engineer",
       lines: [
@@ -456,19 +514,11 @@ function Team() {
         "Senior developer at Cosmic Forces",
       ],
     },
-    {
-      name: "David Kim",
-      role: "Commercial Advisor",
-      lines: [
-        "Video game publishing, business development and marketing executive",
-        "Animoca Brands, Sony Pictures, 20th Century Fox",
-      ],
-    },
   ];
   return (
     <div className="slide">
       <Kicker>Team</Kicker>
-      <h2>Games, VFX and web-engine experts building since 2015</h2>
+      <h2>Three founders: games, AI research and web-engine expertise</h2>
       <div className="team-grid">
         {people.map((p) => (
           <div className="card person" key={p.name}>
@@ -518,7 +568,7 @@ function Ask() {
 function Close() {
   return (
     <div className="slide cover">
-      <img className="cover-bg" src="/media/still-41.jpg" alt="" />
+      <img className="cover-bg" src="/media/game-apex-drive.jpg" alt="" />
       <div className="cover-shade" />
       <div className="cover-body">
         <img className="cover-logo small" src={logo} alt="" />
@@ -548,6 +598,8 @@ function Close() {
 const SLIDES = [
   { id: "cover", C: Cover, footer: false },
   { id: "demo", C: Demo, footer: true },
+  { id: "platform", C: Platform, footer: true },
+  { id: "games", C: Games, footer: true },
   { id: "problem", C: Problem, footer: true },
   { id: "solution", C: Solution, footer: true },
   { id: "tech", C: Tech, footer: true },

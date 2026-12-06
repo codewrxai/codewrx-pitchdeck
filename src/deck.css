@@ -1,6 +1,6 @@
 :root {
   --bg: #07081a;
-  --bg2: #0d1030;
+  --bg2: #16143a;
   --panel: rgba(255, 255, 255, 0.045);
   --line: rgba(255, 255, 255, 0.1);
   --text: #eef0ff;
@@ -9,7 +9,9 @@
   --indigo: #5d5ecf;
   --violet: #c935f6;
   --royal: #3268d3;
-  --grad: linear-gradient(100deg, #43aff3 0%, #7b6cf0 50%, #c935f6 100%);
+  --grad: linear-gradient(100deg, #6ff9ff 0%, #43aff3 22%, #5d5ecf 60%, #c935f6 100%);
+  --cyan: #6ff9ff;
+  --cadet: #2f2c5d;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -261,3 +263,30 @@ blockquote cite { display: block; margin-top: 10px; font-size: 16px; font-style:
   .print-stage { position: relative; width: 1600px; height: 900px; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- brand wordmark ---------- */
+.wordmark { width: 620px; display: block; margin-bottom: 26px; filter: drop-shadow(0 0 40px rgba(67,175,243,.35)); }
+
+/* ---------- platform ---------- */
+.platform-grid { display: grid; grid-template-columns: 1fr 360px; gap: 36px; align-items: center; }
+.slide h2 + .platform-grid { margin-top: -14px; }
+.shot-frame {
+  border-radius: 14px; overflow: hidden; border: 1px solid rgba(111, 249, 255, 0.35);
+  box-shadow: 0 0 60px rgba(93, 94, 207, 0.3);
+}
+.shot-frame img { width: 100%; display: block; }
+.ticks.small { gap: 18px; }
+.ticks.small li { font-size: 19px; line-height: 1.45; }
+
+/* ---------- games ---------- */
+.games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.slide h2 + .games-grid { margin-top: -10px; }
+.game { margin: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair img {
+  width: 100%; aspect-ratio: 2148 / 1854; object-fit: cover; display: block;
+  border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(0,0,0,.45);
+}
+.game figcaption { margin-top: 18px; }
+.game figcaption b { display: block; font: 700 28px "Space Grotesk", "Inter", system-ui, sans-serif; margin-bottom: 4px; }
+.game figcaption span { font-size: 19px; color: var(--muted); line-height: 1.45; }
