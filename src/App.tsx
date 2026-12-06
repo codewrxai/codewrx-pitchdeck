@@ -779,8 +779,14 @@ export default function App() {
   useEffect(() => {
     if (isMobile) return;
     history.replaceState(null, "", `#${i + 1}`);
-    // pause any playing video when leaving a slide
-    document.querySelectorAll<HTMLVideoElement>(".screen video").forEach((v) => v.pause());
+    // pause the demo video when leaving a slide; keep the decorative spinner looping
+    document
+      .querySelectorAll<HTMLVideoElement>(".screen video:not(.spinner)")
+      .forEach((v) => v.pause());
+    document.querySelectorAll<HTMLVideoElement>(".screen.active video.spinner").forEach((v) => {
+      v.muted = true;
+      v.play().catch(() => {});
+    });
   }, [i, isMobile]);
 
   useEffect(() => {
