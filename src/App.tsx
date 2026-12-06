@@ -699,7 +699,36 @@ const SLIDES = [
 
 /* ---------- deck shell ---------- */
 
-function useScale(ref: React.RefObject<HTMLDivElement>) {
+const MOBILE_QUERY = "(max-width: 820px), (max-width: 1024px) and (orientation: portrait)";
+
+function useIsMobile() {
+  const get = () => typeof window !== "undefined" && window.matchMedia(MOBILE_QUERY).matches;
+  const [mobile, setMobile] = useState(get);
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const on = () => setMobile(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return mobile;
+}
+
+/* phones: every slide stacked in one scrolling page, reflowed for a narrow screen */
+function MobileDeck() {
+  const total = SLIDES.length;
+  return (
+    <div className="mobile-deck">
+      {SLIDES.map(({ id, C, footer }, idx) => (
+        <section key={id} id={`m-${idx + 1}`} className={`m-slide m-${id}`}>
+          <C />
+          {footer && <Footer n={idx + 1} total={total} />}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function useScale(ref: React.RefObject<HTMLDivElement>, key: unknown) {
   const [scale, setScale] = useState(1);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -712,7 +741,7 @@ function useScale(ref: React.RefObject<HTMLDivElement>) {
     const ro = new ResizeObserver(fit);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ref]);
+  }, [ref, key]);
   return scale;
 }
 
@@ -723,8 +752,9 @@ function initialSlide() {
 
 export default function App() {
   const [i, setI] = useState(initialSlide);
+  const isMobile = useIsMobile();
   const viewport = useRef<HTMLDivElement>(null);
-  const scale = useScale(viewport);
+  const scale = useScale(viewport, isMobile);
   const total = SLIDES.length;
 
   const go = useCallback(
@@ -733,12 +763,14 @@ export default function App() {
   );
 
   useEffect(() => {
+    if (isMobile) return;
     history.replaceState(null, "", `#${i + 1}`);
     // pause any playing video when leaving a slide
     document.querySelectorAll<HTMLVideoElement>(".screen video").forEach((v) => v.pause());
-  }, [i]);
+  }, [i, isMobile]);
 
   useEffect(() => {
+    if (isMobile) return;
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === "VIDEO" && e.key === " ") return;
       if (["ArrowRight", "PageDown", " "].includes(e.key)) {
@@ -756,10 +788,12 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [i, go, total]);
+  }, [i, go, total, isMobile]);
 
   // swipe on touch devices
   const touchX = useRef<number | null>(null);
+
+  if (isMobile) return <MobileDeck />;
 
   return (
     <div className="deck">

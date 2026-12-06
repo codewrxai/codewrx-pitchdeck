@@ -339,3 +339,129 @@ blockquote cite { display: block; margin-top: 10px; font-size: 16px; font-style:
 .why-card p { font-size: 17px; line-height: 1.45; flex: 1; }
 .why-foot { margin-top: 26px; font-size: 21px; color: #cfd3f2; }
 .why-foot b { color: var(--text); }
+
+/* =========================================================
+   Mobile: stacked, scrolling deck (phones / narrow portrait)
+   ========================================================= */
+html:has(.mobile-deck), body:has(.mobile-deck) { overflow: auto; height: auto; }
+#root:has(.mobile-deck) { height: auto; }
+.mobile-deck { background: var(--bg); }
+.mobile-deck .m-slide { position: relative; border-bottom: 1px solid var(--line); }
+.mobile-deck .slide {
+  position: relative; inset: auto; padding: 40px 18px 76px; min-height: 0;
+  justify-content: flex-start;
+}
+.mobile-deck .kicker { font-size: 13px; margin-bottom: 12px; }
+.mobile-deck h2 { font-size: 27px; line-height: 1.15; margin-bottom: 22px; }
+.mobile-deck h3 { font-size: 19px; margin-bottom: 8px; }
+.mobile-deck p, .mobile-deck li { font-size: 16px; line-height: 1.5; }
+.mobile-deck .lead { font-size: 17px; margin-bottom: 18px; }
+.mobile-deck .lead.center { margin-top: 24px; text-align: left; }
+.mobile-deck .card { padding: 20px; border-radius: 14px; }
+.mobile-deck .cols3,
+.mobile-deck .timeline,
+.mobile-deck .team-grid,
+.mobile-deck .why-grid,
+.mobile-deck .games-grid,
+.mobile-deck .platform-grid,
+.mobile-deck .demo-grid,
+.mobile-deck .model-grid,
+.mobile-deck .ask-grid,
+.mobile-deck .market-grid,
+.mobile-deck .segments { grid-template-columns: 1fr; gap: 14px; }
+.mobile-deck .slide h2 + * { margin-top: 0 !important; }
+.mobile-deck .market-grid .wide { grid-column: auto; }
+.mobile-deck .fineprint { font-size: 12px; margin-top: 18px; }
+.mobile-deck .ticks { gap: 10px; }
+.mobile-deck .ticks li { padding-left: 26px; }
+.mobile-deck .ticks li::before { width: 12px; height: 12px; top: 7px; }
+.mobile-deck .ticks.small li { font-size: 16px; }
+
+/* footer */
+.mobile-deck .slide-footer { left: 18px; right: 18px; bottom: 20px; font-size: 11px; }
+.mobile-deck .slide-footer > span:nth-child(2) { display: none; }
+.mobile-deck .brand-foot { height: 22px; }
+
+/* stats */
+.mobile-deck .big-stat { padding: 18px 20px; }
+.mobile-deck .big-stat b { font-size: 36px; }
+.mobile-deck .big-stat span { font-size: 15px; }
+.mobile-deck .src-link { font-size: 14px; }
+.mobile-deck blockquote { font-size: 17px; padding: 16px 18px; margin-top: 18px; }
+.mobile-deck blockquote cite { font-size: 13px; }
+
+/* cover + close */
+.mobile-deck .cover { min-height: 92svh; justify-content: center; padding: 0; }
+.mobile-deck .cover-shade {
+  background: linear-gradient(180deg, rgba(5,6,20,.55), rgba(5,6,20,.92) 55%, rgba(5,6,20,.98));
+}
+.mobile-deck .cover-body { padding: 0 20px; }
+.mobile-deck .wordmark { width: 250px; margin-bottom: 18px; }
+.mobile-deck .cover-logo { width: 64px; height: 64px; margin-bottom: 16px; }
+.mobile-deck .cover-tag { font-size: 30px; margin-top: 6px; }
+.mobile-deck .cover-sub { font-size: 18px; }
+.mobile-deck .cover-meta { font-size: 11px; margin-top: 28px; }
+.mobile-deck .close-title { font-size: 58px !important; }
+.mobile-deck .contact { font-size: 17px; margin-top: 24px; }
+.mobile-deck .contact .dot { margin: 0 6px; }
+
+/* demo */
+.mobile-deck .play-circle { width: 76px; height: 76px; box-shadow: 0 0 0 6px rgba(255,255,255,.14), 0 10px 30px rgba(0,0,0,.5); }
+.mobile-deck .play-circle svg { width: 36px; height: 36px; margin-left: 4px; }
+.mobile-deck .play-label { font-size: 14px; padding: 5px 12px; }
+.mobile-deck .play-overlay { gap: 10px; }
+.mobile-deck .stat b { font-size: 19px; }
+.mobile-deck .stat span { font-size: 14px; }
+.mobile-deck .invite { font-size: 15px; }
+
+/* solution */
+.mobile-deck .split { flex-direction: column; gap: 22px; align-items: stretch; }
+.mobile-deck .split-text h2 { font-size: 30px; margin-bottom: 14px; }
+.mobile-deck .split-media img:nth-child(2) { width: 85%; margin-top: -40px; }
+
+/* tech */
+.mobile-deck .pipeline { grid-template-columns: 1fr; gap: 4px; }
+.mobile-deck .arrow { transform: rotate(90deg); font-size: 22px; height: 26px; }
+.mobile-deck .step { padding: 14px 16px; }
+.mobile-deck .step b { font-size: 18px; }
+.mobile-deck .step span { font-size: 14px; }
+.mobile-deck .compare { font-size: 12.5px; }
+.mobile-deck .compare th, .mobile-deck .compare td { padding: 8px 6px; }
+.mobile-deck .compare th { font-size: 10.5px; letter-spacing: .03em; }
+.mobile-deck .note { font-size: 15px; }
+
+/* why now / pivot */
+.mobile-deck .why-card { padding: 20px; }
+.mobile-deck .why-big { font-size: 36px; }
+.mobile-deck .why-card p { font-size: 15px; }
+.mobile-deck .why-foot { font-size: 16px; margin-top: 16px; }
+.mobile-deck .tl-item { padding: 20px; }
+
+/* model */
+.mobile-deck .formula-line { font-size: 13px; padding: 14px; margin-bottom: 16px; }
+.mobile-deck .formula-stats b { font-size: 30px; }
+.mobile-deck .formula-stats span { font-size: 14px; }
+.mobile-deck .rev { padding: 16px 18px; }
+.mobile-deck .rev b { font-size: 19px; }
+.mobile-deck .rev p { font-size: 15px; }
+
+/* traction */
+.mobile-deck .traction-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+.mobile-deck .traction-grid .span2 { grid-column: span 2; }
+.mobile-deck .traction-grid .big-stat b { font-size: 30px; }
+.mobile-deck .traction-grid .ticks { grid-template-columns: 1fr; }
+.mobile-deck .traction-grid .ticks li { font-size: 15px; }
+
+/* games */
+.mobile-deck .pair { gap: 8px; }
+.mobile-deck .game figcaption b { font-size: 21px; }
+.mobile-deck .game figcaption span { font-size: 15px; }
+
+/* team + ask */
+.mobile-deck .person .avatar { width: 48px; height: 48px; font-size: 17px; margin-bottom: 12px; }
+.mobile-deck .person .role { font-size: 15px; margin-bottom: 10px; }
+.mobile-deck .person li { font-size: 15px; }
+.mobile-deck .ask-hero { padding: 26px; }
+.mobile-deck .ask-hero b { font-size: 84px; }
+.mobile-deck .ask-hero span { font-size: 17px; }
+.mobile-deck .cover-bg { object-position: 75% 80%; }
