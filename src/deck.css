@@ -464,4 +464,6 @@ html:has(.mobile-deck), body:has(.mobile-deck) { overflow: auto; height: auto; }
 .mobile-deck .ask-hero { padding: 26px; }
 .mobile-deck .ask-hero b { font-size: 84px; }
 .mobile-deck .ask-hero span { font-size: 17px; }
-.mobile-deck .cover-bg { object-position: 75% 80%; }
+.cover-bg-mobile { display: none; }
+.mobile-deck .cover-bg-desktop { display: none; }
+.mobile-deck .cover-bg-mobile { display: block; object-position: 62% 30%; }

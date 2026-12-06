@@ -27,7 +27,8 @@ function Footer({ n, total }: { n: number; total: number }) {
 function Cover() {
   return (
     <div className="slide cover">
-      <img className="cover-bg" src="/media/game-vector-play.jpg" alt="" />
+      <img className="cover-bg cover-bg-desktop" src="/media/game-vector-play.jpg" alt="" />
+      <img className="cover-bg cover-bg-mobile" src="/media/cover-mobile.jpg" alt="" loading="lazy" />
       <div className="cover-shade" />
       <div className="cover-body">
         <img className="wordmark" src="/media/logo-wordmark.png" alt="CodeWRX" />
