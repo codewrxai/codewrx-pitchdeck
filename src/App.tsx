@@ -1,297 +1,690 @@
-import { useState } from 'react';
-import { Button } from "./components/ui/button";
-import { Separator } from "./components/ui/separator";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { ImageWithFallback } from "./components/figma/ImageWithFallback";
-import cdwrxLogoSpin from "./assets/cdwrx-logo-spin.png";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import logo from "./assets/cdwrx-logo-spin.png";
 
-// Direct imports from individual files
-import { CoverSlide } from './components/slides/CoverSlide';
-import { ProblemSlide } from './components/slides/ProblemSlide';
-import { SolutionSlide } from './components/slides/SolutionSlide';
-import { ProductPromiseSlide } from './components/slides/ProductPromiseSlide';
-import { ProductSlide } from './components/slides/ProductSlide';
-import { GlobalMarketSlide } from './components/slides/GlobalMarketSlide';
-import { BusinessModelSlide } from './components/slides/BusinessModelSlide';
-import { PricingSlide } from './components/slides/PricingSlide';
-import { TractionSlide } from './components/slides/TractionSlide';
-import { CompetitiveLandscapeSlide } from './components/slides/CompetitiveLandscapeSlide';
-import { DemosSlide } from './components/slides/DemosSlide';
-import { TeamSlide } from './components/slides/TeamSlide';
-import { PlatformFeesComparisonSlide } from './components/slides/PlatformFeesComparisonSlide';
-import { FundraisingSlide } from './components/slides/FundraisingSlide';
-import { ProductRoadmapSlide } from './components/slides/ProductRoadmapSlide';
-import { ContactSlide } from './components/slides/ContactSlide';
+const STAGE_W = 1600;
+const STAGE_H = 900;
 
-export default function CODEWRXInvestorPitch() {
-  const [currentSlide, setCurrentSlide] = useState(0);
+/* ---------- small building blocks ---------- */
 
-  const slides = [
-    {
-      id: 'cover',
-      title: 'CODEWRX AI',
-      subtitle: 'Revolutionizing Game Development with AI',
-      component: CoverSlide,
-      // You can add positioning values here:
-      logoVerticalOffset: -20,   // Negative moves up, positive moves down
-      headerVerticalOffset: 40  // Negative moves up, positive moves down
-    },
-    {
-      id: 'problem',
-      title: 'Problem',
-      subtitle: 'The Game Development Crisis',
-      component: ProblemSlide
-    },
-    {
-      id: 'solution',
-      title: 'Solution',
-      subtitle: 'AI-Powered Game Development',
-      component: SolutionSlide
-    },
-    {
-      id: 'product-promise',
-      title: 'Product Promise',
-      subtitle: 'Develop, Port and Deploy Web Games with AI Speed',
-      component: ProductPromiseSlide
-    },
-    {
-      id: 'product',
-      title: 'Product',
-      subtitle: 'CodeWRX Hub - Beautiful 3D Games Platform',
-      component: ProductSlide
-    },
-    {
-      id: 'demos',
-      title: 'Demos',
-      subtitle: 'See CODEWRX in Action',
-      component: DemosSlide
-    },
-    {
-      id: 'global-market',
-      title: 'Global Web Browser Market Size',
-      subtitle: 'Massive Growth Opportunity',
-      component: GlobalMarketSlide
-    },
-    {
-      id: 'business-model-detailed',
-      title: 'Business Model - B2C & B2B',
-      subtitle: 'Free to Start, Revenue Share Success',
-      component: BusinessModelSlide
-    },
-    {
-      id: 'pricing',
-      title: 'Pricing',
-      subtitle: 'Scalable Revenue Model',
-      component: PricingSlide
-    },
-    {
-      id: 'platform-fees',
-      title: 'Platform Fees Comparison',
-      subtitle: 'Industry-Low Platform Fees',
-      component: PlatformFeesComparisonSlide
-    },
-    {
-      id: 'traction-detailed',
-      title: 'Traction',
-      subtitle: 'Early Adoption & Market Validation',
-      component: TractionSlide
-    },
-    {
-      id: 'competitive-landscape',
-      title: 'Competitive Landscape',
-      subtitle: 'Market Position & Opportunity',
-      component: CompetitiveLandscapeSlide
-    },
-    {
-      id: 'team-detailed',
-      title: 'Team',
-      subtitle: 'Experienced Leadership in AI & Gaming',
-      component: TeamSlide
-    },
-    {
-      id: 'fundraising',
-      title: 'Fundraising',
-      subtitle: 'Raising $1.5M Pre-Seed',
-      component: FundraisingSlide
-    },
-    {
-      id: 'product-roadmap',
-      title: 'Product Roadmap',
-      subtitle: 'Strategic Development Plan',
-      component: ProductRoadmapSlide
-    },
-    {
-      id: 'contact',
-      title: 'Thank You',
-      subtitle: 'Questions & Discussion',
-      component: ContactSlide,
-      // Logo positioning and sizing controls:
-      logoSize: 400,             // Logo size in pixels
-      logoVerticalOffset: -80,   // Negative moves up, positive moves down
-      logoHorizontalOffset: 0    // Negative moves left, positive moves right
-    }
+function Kicker({ children }: { children: React.ReactNode }) {
+  return <div className="kicker">{children}</div>;
+}
+
+function Footer({ n, total }: { n: number; total: number }) {
+  return (
+    <div className="slide-footer">
+      <span className="brand-mini">
+        <img src={logo} alt="" /> CodeWRX
+      </span>
+      <span>Confidential · December 2026</span>
+      <span>
+        {n} / {total}
+      </span>
+    </div>
+  );
+}
+
+/* ---------- slides ---------- */
+
+function Cover() {
+  return (
+    <div className="slide cover">
+      <img className="cover-bg" src="/media/still-47.jpg" alt="" />
+      <div className="cover-shade" />
+      <div className="cover-body">
+        <img className="cover-logo" src={logo} alt="CodeWRX logo" />
+        <h1>
+          <span className="grad">CodeWRX</span>
+        </h1>
+        <p className="cover-tag">Prompt-to-game.</p>
+        <p className="cover-sub">
+          Anyone can make real 3D multiplayer games that play instantly in a web browser.
+        </p>
+        <div className="cover-meta">Investor preview · December 2026 · Confidential</div>
+      </div>
+    </div>
+  );
+}
+
+function Demo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  return (
+    <div className="slide">
+      <Kicker>Demo</Kicker>
+      <h2>We rebuilt a kart racer for the browser, by prompting</h2>
+      <div className="demo-grid">
+        <div className="video-frame">
+          <video
+            ref={ref}
+            src="/media/codewrx-demo.mp4"
+            poster="/media/still-41.jpg"
+            controls
+            playsInline
+            preload="metadata"
+          />
+        </div>
+        <div className="demo-notes">
+          <div className="stat">
+            <b>50+ FPS</b>
+            <span>3D physics racing in a PC web browser</span>
+          </div>
+          <div className="stat">
+            <b>Multiplayer</b>
+            <span>Share a link, play together. No launcher, no install</span>
+          </div>
+          <div className="stat">
+            <b>Rebuilt from scratch</b>
+            <span>No access to the original game's code</span>
+          </div>
+          <div className="stat">
+            <b>3 founders</b>
+            <span>Built entirely by the founding team</span>
+          </div>
+          <p className="invite">
+            Live play is invite-only. Ask us to race with you in your browser.
+          </p>
+        </div>
+      </div>
+      <p className="fineprint">
+        Private technical demonstration, not a product or a commercial release. Mario Kart and its
+        characters are trademarks of Nintendo; CodeWRX is not affiliated with Nintendo. The demo is
+        not distributed publicly.
+      </p>
+    </div>
+  );
+}
+
+function Problem() {
+  return (
+    <div className="slide">
+      <Kicker>The problem</Kicker>
+      <h2>Making a real game is still out of reach for most people</h2>
+      <div className="cols3">
+        <div className="card">
+          <div className="card-num">01</div>
+          <h3>AI game tools give you no control</h3>
+          <p>
+            Today's prompt tools produce one-shot "AI slop" games. Users can't direct physics,
+            levels, systems or UI, so nothing serious gets made.
+          </p>
+        </div>
+        <div className="card">
+          <div className="card-num">02</div>
+          <h3>Pro engines need pro skills</h3>
+          <p>
+            Unity and Unreal take years to learn. Shipping to the web also means C# and TypeScript
+            expertise, which most designers and creators don't have.
+          </p>
+        </div>
+        <div className="card">
+          <div className="card-num">03</div>
+          <h3>Web games stay basic</h3>
+          <p>
+            Browser games are mostly simple 2D. Great 3D games sit behind launchers, downloads and
+            app stores, so you can't just send a friend a link.
+          </p>
+        </div>
+      </div>
+      <blockquote>
+        What developers told us: making and publishing serious games for the web is still too hard,
+        so the browser is stuck with basic games.
+        <cite>From 25–30 direct conversations with developers</cite>
+      </blockquote>
+    </div>
+  );
+}
+
+function Solution() {
+  return (
+    <div className="slide split">
+      <div className="split-text">
+        <Kicker>The solution</Kicker>
+        <h2>Lovable, but for games</h2>
+        <p className="lead">
+          CodeWRX is an AI game-making platform. Users prompt, and our agents build the game while
+          the user stays in control of every step.
+        </p>
+        <ul className="ticks">
+          <li>Direct 3D physics, levels, systems, animation, UI and particles by prompt</li>
+          <li>Outputs clean, editable TypeScript that runs natively in the browser</li>
+          <li>Publish and share with a link. Players are in the game in seconds</li>
+          <li>Power features for developers and studios, inside their existing stack</li>
+          <li>Once a game is on the web, any web tool can plug in. No platform walls</li>
+        </ul>
+      </div>
+      <div className="split-media">
+        <img src="/media/still-22.jpg" alt="Track intro from the CodeWRX demo" />
+        <img src="/media/still-1.jpg" alt="Character select screen from the CodeWRX demo" />
+      </div>
+    </div>
+  );
+}
+
+function Tech() {
+  const rows: [string, string, string][] = [
+    ["Game logic", "C# compiled to C++ (IL2CPP)", "TypeScript → native JavaScript"],
+    ["Runs in browser as", "WebAssembly sandbox", "Native JS engine (V8)"],
+    ["Scene format", "Proprietary asset bundles", "Open glTF / GLB + metadata"],
+    ["Browser & web APIs", "Needs a JS↔WASM bridge", "Direct, zero-overhead"],
+    ["Build & debug", "Slow compile, source maps", "Fast compile, browser DevTools"],
   ];
+  return (
+    <div className="slide">
+      <Kicker>Under the hood</Kicker>
+      <h2>Our agents drive the Babylon Toolkit, a Unity-style runtime built for the web</h2>
+      <div className="tech-grid">
+        <div className="pipeline">
+          <div className="step">
+            <b>Prompt</b>
+            <span>User describes the game or the change</span>
+          </div>
+          <div className="arrow">→</div>
+          <div className="step">
+            <b>Agents</b>
+            <span>Build scenes, scripts, physics and UI with the Toolkit</span>
+          </div>
+          <div className="arrow">→</div>
+          <div className="step">
+            <b>Web game</b>
+            <span>glTF scenes + TypeScript on Babylon.js, Havok physics, WebGL2 / WebGPU</span>
+          </div>
+        </div>
+        <table className="compare">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Unity WebGL export</th>
+              <th className="us">CodeWRX / Babylon Toolkit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r[0]}>
+                <td>{r[0]}</td>
+                <td>{r[1]}</td>
+                <td className="us">{r[2]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="note">
+          Built by the author of the Babylon Toolkit. The result is a tiny runtime, fast startup, and
+          games that can use the whole web.
+        </p>
+      </div>
+    </div>
+  );
+}
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
-  };
+function Pivot() {
+  return (
+    <div className="slide">
+      <Kicker>What we learned</Kicker>
+      <h2>We followed the feedback to a much bigger market</h2>
+      <div className="timeline">
+        <div className="tl-item past">
+          <div className="tl-when">2025</div>
+          <h3>A toolkit for pro developers</h3>
+          <p>
+            The Babylon Toolkit made sophisticated web games possible, but it is hard to learn. Investor
+            feedback: a developer-only market isn't big enough.
+          </p>
+        </div>
+        <div className="tl-item">
+          <div className="tl-when">Pivot</div>
+          <h3>Agents run the toolkit for you</h3>
+          <p>
+            We watched Lovable open web apps to non-coders, then built a game-focused interface where
+            AI agents do the technical work.
+          </p>
+        </div>
+        <div className="tl-item now">
+          <div className="tl-when">Now</div>
+          <h3>Anyone who has dreamt of making a game</h3>
+          <p>
+            Casual creators, students and hobbyists first, with pro features for designers,
+            developers and studios. Pricing moved from subscriptions to AI credits.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-  };
+function Market() {
+  return (
+    <div className="slide">
+      <Kicker>Market</Kicker>
+      <h2>Browser games are growing fast, and creators are the bigger audience</h2>
+      <div className="market-grid">
+        <div className="big-stat">
+          <b>$18.5B</b>
+          <span>Browser game market, 2023</span>
+        </div>
+        <div className="big-stat accent">
+          <b>$45.2B</b>
+          <span>Projected by 2033 · 9.3% CAGR</span>
+        </div>
+        <div className="card wide">
+          <h3>Who we serve</h3>
+          <div className="segments">
+            <div>
+              <b>Casual creators & hobbyists</b>
+              <span>Primary focus: the largest group, never served by pro engines</span>
+            </div>
+            <div>
+              <b>Students & educators</b>
+              <span>Learn game making by building, not by studying an engine</span>
+            </div>
+            <div>
+              <b>Designers, developers, studios</b>
+              <span>Pro features that speed up real production work</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className="fineprint">Market figures: DataHorizzon Research; Statista.</p>
+    </div>
+  );
+}
 
-  const goToSlide = (index: number) => {
-    setCurrentSlide(index);
-  };
+function Model() {
+  return (
+    <div className="slide">
+      <Kicker>Business model</Kicker>
+      <h2>Users buy AI credits. Every credit is priced from our real cost.</h2>
+      <div className="model-grid">
+        <div className="formula card">
+          <div className="formula-line">
+            credits charged = <em>round_up</em>( provider cost ÷ $0.01 × 4.0 )
+          </div>
+          <div className="formula-stats">
+            <div>
+              <b>$0.01</b>
+              <span>Starter price per credit</span>
+            </div>
+            <div>
+              <b>$0.0025</b>
+              <span>Provider cost each credit covers</span>
+            </div>
+            <div>
+              <b>4×</b>
+              <span>Markup on every AI turn and media render</span>
+            </div>
+            <div>
+              <b>75%</b>
+              <span>Gross margin as priced</span>
+            </div>
+          </div>
+        </div>
+        <div className="revenue">
+          <div className="rev">
+            <span className="tag">Now</span>
+            <b>AI credits</b>
+            <p>Consumption pricing, like Lovable. Bought wholesale, sold with a markup.</p>
+          </div>
+          <div className="rev">
+            <span className="tag">Next</span>
+            <b>Publishing & hosting</b>
+            <p>Monthly fee to publish and host games on CodeWRX: recurring revenue.</p>
+          </div>
+          <div className="rev">
+            <span className="tag">Next</span>
+            <b>Payments & partners</b>
+            <p>In-game payments with processor partners, plus a share of fees for customers we bring.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-  const getSlideBackground = (slideId: string) => {
-    switch (slideId) {
-      case 'cover':
-        return 'relative'; // Cover slide handles its own background
-      case 'problem':
-        return 'codewrx-bg-problem';
-      case 'solution':
-        return 'codewrx-bg-solution';
-      case 'product-promise':
-        return 'bg-gradient-to-br from-chart-1/6 via-primary/4 to-chart-4/6';
-      case 'product':
-        return 'codewrx-bg-product';
-      case 'global-market':
-        return 'bg-gradient-to-br from-chart-2/6 via-chart-3/4 to-chart-5/6';
-      case 'business-model-detailed':
-        return 'bg-gradient-to-br from-chart-3/5 via-chart-1/4 to-secondary/8';
-      case 'pricing':
-        return 'bg-gradient-to-br from-chart-5/5 via-chart-1/5 to-chart-3/4';
-      case 'traction-detailed':
-        return 'bg-gradient-to-br from-chart-4/6 via-chart-2/4 to-primary/5';
-      case 'competitive-landscape':
-        return 'bg-gradient-to-br from-chart-1/6 via-chart-2/4 to-chart-4/5';
-      case 'demos':
-        return 'bg-gradient-to-br from-chart-1/7 via-chart-4/5 to-chart-2/6';
-      case 'team-detailed':
-        return 'bg-gradient-to-br from-chart-2/5 via-chart-5/4 to-chart-1/6';
-      case 'platform-fees':
-        return 'bg-gradient-to-br from-chart-3/6 via-chart-4/4 to-primary/5';
-      case 'fundraising':
-        return 'bg-gradient-to-br from-primary/6 via-chart-5/5 to-chart-3/4';
-      case 'product-roadmap':
-        return 'bg-gradient-to-br from-chart-4/5 via-chart-1/6 to-chart-2/4';
-      case 'contact':
-        return 'relative'; // Contact slide handles its own background
-      default:
-        return 'bg-gradient-to-br from-secondary/8 via-primary/4 to-chart-1/5';
-    }
-  };
+function Trials() {
+  return (
+    <div className="slide">
+      <Kicker>Converting users</Kicker>
+      <h2>A great first game is what turns a trial into a paying user</h2>
+      <div className="cols3">
+        <div className="big-stat">
+          <b>$2.50–3.50</b>
+          <span>Projected AI cost to take one user through a trial</span>
+        </div>
+        <div className="big-stat">
+          <b>Sonnet-class</b>
+          <span>Top-tier models during trials. Anything less risks the first impression</span>
+        </div>
+        <div className="big-stat accent">
+          <b>~285–400</b>
+          <span>Trial users funded by every $1,000</span>
+        </div>
+      </div>
+      <p className="lead center">
+        Trials are a customer-acquisition cost we control. Funding them well is the core use of this
+        round.
+      </p>
+    </div>
+  );
+}
 
-  const currentSlideData = slides[currentSlide];
-  const CurrentSlideComponent = currentSlideData.component;
-  
-  // Pass positioning props to slides if available
-  const getSlideProps = () => {
-    if (currentSlideData.id === 'cover') {
-      return {
-        logoVerticalOffset: currentSlideData.logoVerticalOffset || 0,
-        headerVerticalOffset: currentSlideData.headerVerticalOffset || 0
-      };
-    }
-    if (currentSlideData.id === 'contact') {
-      return {
-        logoSize: currentSlideData.logoSize || 96,
-        logoVerticalOffset: currentSlideData.logoVerticalOffset || 0,
-        logoHorizontalOffset: currentSlideData.logoHorizontalOffset || 0
-      };
-    }
-    return {};
-  };
+function Traction() {
+  return (
+    <div className="slide">
+      <Kicker>Traction</Kicker>
+      <h2>Early proof, and a community already in place</h2>
+      <div className="traction-grid">
+        <div className="big-stat accent">
+          <b>$30K</b>
+          <span>Raised from two angel investors</span>
+        </div>
+        <div className="big-stat">
+          <b>600</b>
+          <span>Developers in our latest game jam, Game Gauntlet SIM Jam</span>
+        </div>
+        <div className="big-stat">
+          <b>160</b>
+          <span>Games produced in that jam</span>
+        </div>
+        <div className="big-stat">
+          <b>1,400+</b>
+          <span>Babylon Toolkit downloads, VS Code Marketplace</span>
+        </div>
+        <div className="card span2">
+          <h3>Partners & pipeline</h3>
+          <ul className="ticks">
+            <li>
+              <b>Tyger</b>: game music licensing, our first platform partnership
+            </li>
+            <li>Pursuing in-game payments partners for published games</li>
+            <li>SIM Jam winner being funded by CAA's Frame1Games and published by Cosmic Forces</li>
+            <li>First investor conversations on the redesigned product: very positive on the demo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function GTM() {
+  return (
+    <div className="slide">
+      <Kicker>Go-to-market</Kicker>
+      <h2>We already run the community our users come from</h2>
+      <div className="cols3">
+        <div className="card">
+          <h3>Game Gauntlet jams</h3>
+          <p>
+            Recurring game jams with hundreds of developers, sponsors and creator partners. Each jam
+            puts CodeWRX in front of motivated makers.
+          </p>
+        </div>
+        <div className="card">
+          <h3>Cosmic Forces publishing</h3>
+          <p>
+            Shipping games since 2015, including licensed Goosebumps titles with Sony across Switch,
+            PlayStation, Xbox, PC, mobile and VR. A path to market for the best CodeWRX games.
+          </p>
+        </div>
+        <div className="card">
+          <h3>Play it to believe it</h3>
+          <p>
+            Hands-on, link-shared multiplayer demos turn viewers into players and players into
+            creators. Every published game is a shareable ad for the platform.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Team() {
+  const people = [
+    {
+      name: "Ziad Seirafi",
+      role: "Founder & CEO",
+      lines: [
+        "Founded Cosmic Forces (2015): Goosebumps games with Sony on all major platforms",
+        "VFX on Oscar-nominated and winning teams: The Golden Compass, Alice in Wonderland, Pirates of the Caribbean",
+        "Founder of Game Gauntlet, the game jam and indie community",
+      ],
+    },
+    {
+      name: "Mackey Kinard",
+      role: "Co-founder & Lead Engineer",
+      lines: [
+        "Author of the Babylon Toolkit extension for Babylon.js",
+        "The engine expertise behind CodeWRX's web runtime",
+        "Senior developer at Cosmic Forces",
+      ],
+    },
+    {
+      name: "David Kim",
+      role: "Commercial Advisor",
+      lines: [
+        "Video game publishing, business development and marketing executive",
+        "Animoca Brands, Sony Pictures, 20th Century Fox",
+      ],
+    },
+  ];
+  return (
+    <div className="slide">
+      <Kicker>Team</Kicker>
+      <h2>Games, VFX and web-engine experts building since 2015</h2>
+      <div className="team-grid">
+        {people.map((p) => (
+          <div className="card person" key={p.name}>
+            <div className="avatar">{p.name.split(" ").map((s) => s[0]).join("")}</div>
+            <h3>{p.name}</h3>
+            <div className="role">{p.role}</div>
+            <ul>
+              {p.lines.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Ask() {
+  return (
+    <div className="slide">
+      <Kicker>The ask</Kicker>
+      <h2>Raising a $25K SAFE to fund trials and new features</h2>
+      <div className="ask-grid">
+        <div className="ask-hero">
+          <b>$25K</b>
+          <span>SAFE · joins $30K already committed by two angels</span>
+        </div>
+        <div className="card">
+          <h3>Use of funds</h3>
+          <ul className="ticks">
+            <li>AI inference for trial users on Sonnet-class models, so first games are great</li>
+            <li>AI credits to build new platform features faster</li>
+          </ul>
+          <h3 className="mt">What it unlocks</h3>
+          <ul className="ticks">
+            <li>Open trials and measure trial-to-paid conversion</li>
+            <li>Launch publishing and hosting for creators' games</li>
+            <li>Mobile browser support, next on our roadmap</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Close() {
+  return (
+    <div className="slide cover">
+      <img className="cover-bg" src="/media/still-41.jpg" alt="" />
+      <div className="cover-shade" />
+      <div className="cover-body">
+        <img className="cover-logo small" src={logo} alt="" />
+        <h1 className="close-title">Let's race.</h1>
+        <p className="cover-sub">
+          Join us for a live multiplayer session in your browser. Then we'll show you how it was
+          built.
+        </p>
+        <div className="contact">
+          <div>
+            <span>Ziad Seirafi, Founder & CEO</span>
+          </div>
+          <div>
+            <a href="mailto:codewrxai@gmail.com">codewrxai@gmail.com</a>
+            <span className="dot">·</span>
+            <a href="https://www.codewrxai.com/" target="_blank" rel="noreferrer">
+              codewrxai.com
+            </a>
+          </div>
+        </div>
+        <div className="cover-meta">Confidential · Please do not forward</div>
+      </div>
+    </div>
+  );
+}
+
+const SLIDES = [
+  { id: "cover", C: Cover, footer: false },
+  { id: "demo", C: Demo, footer: true },
+  { id: "problem", C: Problem, footer: true },
+  { id: "solution", C: Solution, footer: true },
+  { id: "tech", C: Tech, footer: true },
+  { id: "pivot", C: Pivot, footer: true },
+  { id: "market", C: Market, footer: true },
+  { id: "model", C: Model, footer: true },
+  { id: "trials", C: Trials, footer: true },
+  { id: "traction", C: Traction, footer: true },
+  { id: "gtm", C: GTM, footer: true },
+  { id: "team", C: Team, footer: true },
+  { id: "ask", C: Ask, footer: true },
+  { id: "close", C: Close, footer: false },
+];
+
+/* ---------- deck shell ---------- */
+
+function useScale(ref: React.RefObject<HTMLDivElement>) {
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      const r = el.getBoundingClientRect();
+      setScale(Math.min(r.width / STAGE_W, r.height / STAGE_H));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return scale;
+}
+
+function initialSlide() {
+  const n = parseInt(window.location.hash.replace("#", ""), 10);
+  return Number.isFinite(n) && n >= 1 && n <= SLIDES.length ? n - 1 : 0;
+}
+
+export default function App() {
+  const [i, setI] = useState(initialSlide);
+  const viewport = useRef<HTMLDivElement>(null);
+  const scale = useScale(viewport);
+  const total = SLIDES.length;
+
+  const go = useCallback(
+    (n: number) => setI(Math.max(0, Math.min(total - 1, n))),
+    [total]
+  );
+
+  useEffect(() => {
+    history.replaceState(null, "", `#${i + 1}`);
+    // pause any playing video when leaving a slide
+    document.querySelectorAll<HTMLVideoElement>(".screen video").forEach((v) => v.pause());
+  }, [i]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === "VIDEO" && e.key === " ") return;
+      if (["ArrowRight", "PageDown", " "].includes(e.key)) {
+        e.preventDefault();
+        go(i + 1);
+      } else if (["ArrowLeft", "PageUp"].includes(e.key)) {
+        e.preventDefault();
+        go(i - 1);
+      } else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(total - 1);
+      else if (e.key.toLowerCase() === "f") {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [i, go, total]);
+
+  // swipe on touch devices
+  const touchX = useRef<number | null>(null);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-secondary/30">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border/50">
-        <div className="max-w-6xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden">
-                <ImageWithFallback
-                  src={cdwrxLogoSpin}
-                  alt="CODEWRX Logo"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="flex items-center space-x-2">
-                <div className="text-xl font-bold tracking-tight">
-                  <span className="codewrx-text-gradient">CODEWRX</span>
-                </div>
-                <span className="text-muted-foreground">•</span>
-                <span className="text-lg font-medium text-foreground">Investor Pitch</span>
-              </div>
+    <div className="deck">
+      <div
+        className="viewport"
+        ref={viewport}
+        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (touchX.current == null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+          touchX.current = null;
+        }}
+      >
+        <div
+          className="stage"
+          style={{ width: STAGE_W, height: STAGE_H, transform: `translate(-50%, -50%) scale(${scale})` }}
+        >
+          {SLIDES.map(({ id, C, footer }, idx) => (
+            <div key={id} className={`screen ${idx === i ? "active" : ""}`} aria-hidden={idx !== i}>
+              <C />
+              {footer && <Footer n={idx + 1} total={total} />}
             </div>
-            <div className="flex items-center gap-3 px-4 py-2 bg-background/50 backdrop-blur-sm rounded-lg border">
-              <span className="text-sm font-medium text-muted-foreground">
-                {currentSlide + 1} / {slides.length}
-              </span>
+          ))}
+        </div>
+      </div>
+
+      <nav className="controls" aria-label="Slide navigation">
+        <button onClick={() => go(i - 1)} disabled={i === 0} aria-label="Previous slide">
+          ‹
+        </button>
+        <div className="dots">
+          {SLIDES.map((s, idx) => (
+            <button
+              key={s.id}
+              className={idx === i ? "on" : ""}
+              onClick={() => go(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+            />
+          ))}
+        </div>
+        <span className="count">
+          {i + 1} / {total}
+        </span>
+        <button onClick={() => go(i + 1)} disabled={i === total - 1} aria-label="Next slide">
+          ›
+        </button>
+      </nav>
+
+      {/* print / PDF: every slide on its own page */}
+      <div className="print-only">
+        {SLIDES.map(({ id, C, footer }, idx) => (
+          <div key={id} className="print-page">
+            <div className="print-stage">
+              <C />
+              {footer && <Footer n={idx + 1} total={total} />}
             </div>
           </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="pt-24">
-        {/* Slide Content - 3:2 Aspect Ratio Container */}
-        <div className="max-w-6xl mx-auto px-6 py-8">
-          <div className={`aspect-[3/2] p-8 rounded-2xl slide-container ${getSlideBackground(currentSlideData.id)}`}>
-            <CurrentSlideComponent {...getSlideProps()} />
-          </div>
-        </div>
-
-        {/* Navigation Controls */}
-        <div className="max-w-6xl mx-auto px-6 py-6 navigation-controls">
-          <div className="flex items-center justify-between">
-            <Button 
-              variant="outline" 
-              onClick={prevSlide}
-              disabled={currentSlide === 0}
-              className="flex items-center gap-2 bg-background/50 backdrop-blur-sm"
-            >
-              <ChevronLeft className="w-4 h-4" />
-              Previous
-            </Button>
-            
-            <div className="flex items-center gap-3 px-4 py-2 bg-background/50 backdrop-blur-sm rounded-lg border">
-              <span className="text-sm font-medium text-muted-foreground">
-                {currentSlide + 1} / {slides.length}
-              </span>
-            </div>
-            
-            <Button 
-              variant="outline" 
-              onClick={nextSlide}
-              disabled={currentSlide === slides.length - 1}
-              className="flex items-center gap-2 bg-background/50 backdrop-blur-sm"
-            >
-              Next
-              <ChevronRight className="w-4 h-4" />
-            </Button>
-          </div>
-        </div>
-
-        {/* Slide Indicators */}
-        <div className="max-w-6xl mx-auto px-6 pb-12 slide-indicators">
-          <div className="flex justify-center gap-2">
-            {slides.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-200 ${
-                  index === currentSlide 
-                    ? 'bg-primary scale-125' 
-                    : 'bg-muted-foreground/30 hover:bg-muted-foreground/50 hover:scale-110'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-      </main>
+        ))}
+      </div>
     </div>
   );
 }
