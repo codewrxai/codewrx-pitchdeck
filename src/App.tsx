@@ -13,9 +13,7 @@ function Kicker({ children }: { children: React.ReactNode }) {
 function Footer({ n, total }: { n: number; total: number }) {
   return (
     <div className="slide-footer">
-      <span className="brand-mini">
-        <img src={logo} alt="" /> CodeWRX
-      </span>
+      <img className="brand-foot" src="/media/logo-wordmark.png" alt="CodeWRX" />
       <span>Confidential · December 2026</span>
       <span>
         {n} / {total}
@@ -45,20 +43,35 @@ function Cover() {
 
 function Demo() {
   const ref = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+  const start = () => {
+    setStarted(true);
+    ref.current?.play();
+  };
   return (
     <div className="slide">
       <Kicker>Demo</Kicker>
-      <h2>We rebuilt a kart racer for the browser, by prompting</h2>
+      <h2>We rebuilt Mario Kart for the web browser, by prompting</h2>
       <div className="demo-grid">
         <div className="video-frame">
           <video
             ref={ref}
             src="/media/codewrx-demo.mp4"
             poster="/media/still-41.jpg"
-            controls
+            controls={started}
             playsInline
             preload="metadata"
           />
+          {!started && (
+            <button className="play-overlay" onClick={start} aria-label="Play the Mario Kart demo video">
+              <span className="play-circle">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5z" />
+                </svg>
+              </span>
+              <span className="play-label">Watch the demo · 0:50</span>
+            </button>
+          )}
         </div>
         <div className="demo-notes">
           <div className="stat">
@@ -175,10 +188,68 @@ function Problem() {
         </div>
       </div>
       <blockquote>
-        What developers told us: making and publishing serious games for the web is still too hard,
-        so the browser is stuck with basic games.
+        What developers told us: porting a simple game to the web is easy, but building a serious 3D
+        game that runs well in a browser is still too hard, so the web is stuck with basic games.
         <cite>From 25–30 direct conversations with developers</cite>
       </blockquote>
+    </div>
+  );
+}
+
+function WhyNow() {
+  const items = [
+    {
+      big: "100M+",
+      head: "Players are already on the web",
+      text: "Monthly players on Poki alone, up from 10M in 2020. 62% of web players have bought or downloaded a game they discovered on the web.",
+      src: "Poki, State of Web Gaming Report, Jun 2026",
+      href: "https://poki.com/blog/state-of-web-gaming-report-2026",
+    },
+    {
+      big: "WebGPU",
+      head: "Browsers can now run real 3D",
+      text: "Shipping in Chrome, Edge, Firefox and Safari, including iOS 26: desktop-class graphics and compute inside the browser.",
+      src: "web.dev (Google), Nov 2025",
+      href: "https://web.dev/blog/webgpu-supported-major-browsers",
+    },
+    {
+      big: "$1B+",
+      head: "People want to make games, and earn",
+      text: "Paid by Roblox to its creators in one year (Mar 2024 – Mar 2025), up 31% year over year.",
+      src: "Roblox Economic Impact Report, Sep 2025",
+      href: "https://about.roblox.com/newsroom/2025/09/roblox-annual-economic-impact-report",
+    },
+    {
+      big: "$500M",
+      head: "Non-coders now build with AI",
+      text: "Lovable's annualized revenue, with 1M new projects a week from primarily non-technical users. CodeWRX brings that to games.",
+      src: "TechCrunch, Jun 2026",
+      href: "https://techcrunch.com/2026/06/09/lovable-says-it-has-hit-500m-in-annualized-revenue-with-1-million-new-projects-a-week/",
+    },
+  ];
+  return (
+    <div className="slide">
+      <Kicker>Why now</Kicker>
+      <h2>Players, technology and creators are all moving to the web</h2>
+      <div className="why-grid">
+        {items.map((it) => (
+          <div className="why-card" key={it.big}>
+            <b className="why-big">{it.big}</b>
+            <h3>{it.head}</h3>
+            <p>{it.text}</p>
+            <a className="src-link" href={it.href} target="_blank" rel="noreferrer">
+              {it.src} ↗
+            </a>
+          </div>
+        ))}
+      </div>
+      <p className="why-foot">
+        Developers are following: <b>53% of mobile game developers</b> plan to bring their games to
+        the browser in the next 12 months.{" "}
+        <a className="src-link" href="https://poki.com/blog/state-of-web-gaming-report-2026" target="_blank" rel="noreferrer">
+          Poki, 2026 ↗
+        </a>
+      </p>
     </div>
   );
 }
@@ -307,12 +378,24 @@ function Market() {
       <h2>Browser games are growing fast, and creators are the bigger audience</h2>
       <div className="market-grid">
         <div className="big-stat">
-          <b>$18.5B</b>
+          <b>$15–18.5B</b>
           <span>Browser game market, 2023</span>
+          <a className="src-link" href="https://datahorizzonresearch.com/browser-game-market-40248" target="_blank" rel="noreferrer">
+            DataHorizzon Research ($18.5B) ↗
+          </a>
+          <a className="src-link" href="https://www.statista.com/statistics/1450730/value-browser-games-market-global/" target="_blank" rel="noreferrer">
+            Statista / Inkwood Research ($15.0B) ↗
+          </a>
         </div>
         <div className="big-stat accent">
           <b>$45.2B</b>
-          <span>Projected by 2033 · 9.3% CAGR</span>
+          <span>Projected by 2033 · 9.3% CAGR (2025–2033)</span>
+          <a className="src-link" href="https://datahorizzonresearch.com/browser-game-market-40248" target="_blank" rel="noreferrer">
+            DataHorizzon Research, Browser Game Market Report, Jan 2025 ↗
+          </a>
+          <a className="src-link" href="https://www.statista.com/statistics/1450730/value-browser-games-market-global/" target="_blank" rel="noreferrer">
+            Statista / Inkwood: $22.3B by 2028 (lower estimate) ↗
+          </a>
         </div>
         <div className="card wide">
           <h3>Who we serve</h3>
@@ -332,7 +415,6 @@ function Market() {
           </div>
         </div>
       </div>
-      <p className="fineprint">Market figures: DataHorizzon Research; Statista.</p>
     </div>
   );
 }
@@ -497,21 +579,21 @@ function Team() {
       ],
     },
     {
-      name: "Habib Abi-Rached",
-      role: "Co-founder & CTO",
-      lines: [
-        "Ph.D. in Computer Engineering & Science: stereo-vision navigation in 3D worlds",
-        "Machine learning, computer vision and 3D graphics at GE Research & Development",
-        "Led the team behind GE's digital twin technology. Also NASA and Ford",
-      ],
-    },
-    {
       name: "Mackey Kinard",
       role: "Co-founder & Lead Engineer",
       lines: [
         "Author of the Babylon Toolkit extension for Babylon.js",
         "The engine expertise behind CodeWRX's web runtime",
         "Senior developer at Cosmic Forces",
+      ],
+    },
+    {
+      name: "Habib Abi-Rached",
+      role: "Co-founder & CTO",
+      lines: [
+        "Ph.D. in Computer Engineering & Science: stereo-vision navigation in 3D worlds",
+        "Machine learning, computer vision and 3D graphics at GE Research & Development",
+        "Led the team behind GE's digital twin technology. Also NASA and Ford",
       ],
     },
   ];
@@ -601,6 +683,7 @@ const SLIDES = [
   { id: "platform", C: Platform, footer: true },
   { id: "games", C: Games, footer: true },
   { id: "problem", C: Problem, footer: true },
+  { id: "why-now", C: WhyNow, footer: true },
   { id: "solution", C: Solution, footer: true },
   { id: "tech", C: Tech, footer: true },
   { id: "pivot", C: Pivot, footer: true },

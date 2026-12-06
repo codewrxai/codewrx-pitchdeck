@@ -290,3 +290,52 @@ blockquote cite { display: block; margin-top: 10px; font-size: 16px; font-style:
 .game figcaption { margin-top: 18px; }
 .game figcaption b { display: block; font: 700 28px "Space Grotesk", "Inter", system-ui, sans-serif; margin-bottom: 4px; }
 .game figcaption span { font-size: 19px; color: var(--muted); line-height: 1.45; }
+
+/* ---------- footer brand ---------- */
+.slide-footer { bottom: 26px; font-size: 15px; }
+.brand-foot { height: 34px; width: auto; display: block; }
+
+/* ---------- demo play overlay ---------- */
+.video-frame { position: relative; }
+.play-overlay {
+  position: absolute; inset: 0; border: 0; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: radial-gradient(circle at center, rgba(7, 8, 26, 0.15), rgba(7, 8, 26, 0.55));
+  color: #fff; font: inherit;
+}
+.play-circle {
+  width: 150px; height: 150px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(111,249,255,.95), rgba(93,94,207,.95) 55%, rgba(201,53,246,.95));
+  box-shadow: 0 0 0 10px rgba(255,255,255,.14), 0 20px 60px rgba(0,0,0,.5), 0 0 80px rgba(111,249,255,.35);
+  transition: transform .2s ease;
+}
+.play-circle svg { width: 70px; height: 70px; fill: #fff; margin-left: 8px; }
+.play-overlay:hover .play-circle { transform: scale(1.06); }
+.play-label {
+  font: 600 22px "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: .02em;
+  padding: 8px 18px; border-radius: 999px; background: rgba(7,8,26,.6);
+}
+
+/* ---------- sources ---------- */
+.src-link {
+  display: inline-block; font-size: 16px; line-height: 1.35; color: var(--cyan);
+  text-decoration: none; border-bottom: 1px solid rgba(111,249,255,.35); width: fit-content;
+}
+.src-link:hover { border-bottom-color: var(--cyan); }
+.big-stat .src-link { margin-top: 2px; }
+.market-grid .big-stat { gap: 8px; }
+
+/* ---------- why now ---------- */
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.slide h2 + .why-grid { margin-top: -10px; }
+.why-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.why-card:nth-child(2) { border-color: rgba(111,249,255,.4); }
+.why-big { font: 700 46px/1 "Space Grotesk", "Inter", system-ui, sans-serif; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+.why-card h3 { font-size: 22px; margin: 4px 0 0; }
+.why-card p { font-size: 17px; line-height: 1.45; flex: 1; }
+.why-foot { margin-top: 26px; font-size: 21px; color: #cfd3f2; }
+.why-foot b { color: var(--text); }
