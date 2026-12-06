@@ -652,10 +652,18 @@ function Close() {
   return (
     <div className="slide cover close">
       <img className="cover-bg cover-bg-desktop" src="/media/game-apex-drive.jpg" alt="" />
-      <img className="cover-bg cover-bg-mobile" src="/media/close-mobile.jpg" alt="" loading="lazy" />
       <div className="cover-shade" />
       <div className="cover-body">
-        <img className="cover-logo small" src={logo} alt="" />
+        <video
+          className="spinner"
+          src="/media/cdwrx-spinner.mp4"
+          poster="/media/cdwrx-spinner-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        />
         <h1 className="close-title">Let's race.</h1>
         <p className="cover-sub">
           Join us for a live multiplayer session in your browser. Then we'll show you how it was
@@ -673,6 +681,10 @@ function Close() {
             </a>
           </div>
         </div>
+        <figure className="close-shot">
+          <img src="/media/game-apex-drive.jpg" alt="Apex Sunday gameplay: lap timer, drift score, speedometer and gate counter" loading="lazy" />
+          <figcaption>Apex Sunday · built by prompting on CodeWRX</figcaption>
+        </figure>
         <div className="cover-meta">Confidential · Please do not forward</div>
       </div>
     </div>

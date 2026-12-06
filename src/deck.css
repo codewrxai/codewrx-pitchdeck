@@ -467,14 +467,27 @@ html:has(.mobile-deck), body:has(.mobile-deck) { overflow: auto; height: auto; }
 .cover-bg-mobile { display: none; }
 .mobile-deck .cover-bg-desktop { display: none; }
 .mobile-deck .cover-bg-mobile { display: block; object-position: 62% 30%; }
-/* closing slide on phones: text up top, the car in a band along the bottom */
-.mobile-deck .close { justify-content: flex-start; padding-top: 56px; min-height: 100svh; }
-.mobile-deck .close .cover-bg-mobile {
-  top: auto; bottom: 0; height: 46%; object-fit: cover; object-position: 50% 100%;
+/* closing slide: animated CodeWRX spinner (black bg dropped with screen blending) */
+.spinner {
+  width: 170px; height: 170px; display: block; margin: -30px 0 0 -34px;
+  mix-blend-mode: screen; pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at center, #000 42%, transparent 68%);
+  mask-image: radial-gradient(circle at center, #000 42%, transparent 68%);
 }
-.mobile-deck .close .cover-shade {
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 54%, rgba(7,8,26,.6) 66%, rgba(7,8,26,0) 85%);
+.close-shot { display: none; }
+
+/* closing slide on phones: text, then the full Apex Sunday game frame with its UI */
+.mobile-deck .close { justify-content: flex-start; padding: 36px 0 40px; min-height: 0; }
+.mobile-deck .close .cover-shade { background: none; }
+.mobile-deck .spinner { width: 120px; height: 120px; margin: -10px 0 0 -24px; }
+.mobile-deck .close-title { margin-top: -6px; }
+.mobile-deck .close-shot { display: block; margin: 30px 0 0; }
+.mobile-deck .close-shot img {
+  width: 100%; display: block; border-radius: 14px;
+  border: 1px solid rgba(111, 249, 255, 0.35);
+  box-shadow: 0 0 40px rgba(93, 94, 207, 0.35), 0 16px 40px rgba(0, 0, 0, 0.5);
 }
-.mobile-deck .close .cover-body { padding-bottom: 46vh; }
+.mobile-deck .close-shot figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .mobile-deck .close .contact .dot { display: none; }
 .mobile-deck .close .contact > div:last-child { display: flex; flex-direction: column; gap: 4px; }
+.mobile-deck .close .cover-meta { margin-top: 22px; }
