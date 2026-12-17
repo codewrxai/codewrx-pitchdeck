@@ -262,7 +262,15 @@ blockquote cite { display: block; margin-top: 10px; font-size: 16px; font-style:
   .print-page { width: 1600px; height: 900px; page-break-after: always; break-after: page; overflow: hidden; }
   .print-stage { position: relative; width: 1600px; height: 900px; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* PDF viewers (Acrobat, Preview) can draw CSS filters, blend modes and masks as a tinted box,
+     so print uses flat equivalents */
+  .cover-bg, .wordmark, .cover-logo { filter: none !important; }
+  .spinner { display: none !important; }
+  .spinner-print { display: block !important; width: 170px; height: 170px; margin: -30px 0 0 -34px; }
 }
+.spinner-print { display: none; }
+.print-video-link { display: none; }
+@media print { .print-video-link { display: block; position: absolute; inset: 0; z-index: 5; } }
 
 /* ---------- brand wordmark ---------- */
 .wordmark { width: 620px; display: block; margin-bottom: 26px; filter: drop-shadow(0 0 40px rgba(67,175,243,.35)); }

@@ -63,6 +63,13 @@ function Demo() {
             playsInline
             preload="metadata"
           />
+          <a
+            className="print-video-link"
+            href="https://drive.google.com/file/d/1tub2octh-MGiNzqgS7NMdeP_KYb080k9/view"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Watch the demo video on Google Drive"
+          />
           {!started && (
             <button className="play-overlay" onClick={start} aria-label="Play the Mario Kart demo video">
               <span className="play-circle">
@@ -624,17 +631,19 @@ function Ask() {
   return (
     <div className="slide">
       <Kicker>The ask</Kicker>
-      <h2>Raising a $25K SAFE to fund trials and new features</h2>
+      <h2>Raising a $250K SAFE to fund trials and new features</h2>
       <div className="ask-grid">
         <div className="ask-hero">
-          <b>$25K</b>
+          <b>$250K</b>
           <span>SAFE · joins $30K already committed by two angels</span>
         </div>
         <div className="card">
           <h3>Use of funds</h3>
           <ul className="ticks">
-            <li>AI inference for trial users on Sonnet-class models, so first games are great</li>
-            <li>AI credits to build new platform features faster</li>
+            <li>Trial credits: AI inference on Sonnet-class models, so first games are great</li>
+            <li>Promotion to reach casual creators, students and hobbyists</li>
+            <li>Beta platform development</li>
+            <li>Admin and operations</li>
           </ul>
           <h3 className="mt">What it unlocks</h3>
           <ul className="ticks">
@@ -664,6 +673,7 @@ function Close() {
           playsInline
           aria-hidden="true"
         />
+        <img className="spinner-print" src="/media/cdwrx-spinner-print.png" alt="" aria-hidden="true" />
         <h1 className="close-title">Let's race.</h1>
         <p className="cover-sub">
           Join us for a live multiplayer session in your browser. Then we'll show you how it was
@@ -676,8 +686,8 @@ function Close() {
           <div>
             <a href="mailto:codewrxai@gmail.com">codewrxai@gmail.com</a>
             <span className="dot">·</span>
-            <a href="https://www.codewrxai.com/" target="_blank" rel="noreferrer">
-              codewrxai.com
+            <a href="https://www.codewrx.games/" target="_blank" rel="noreferrer">
+              codewrx.games
             </a>
           </div>
         </div>
