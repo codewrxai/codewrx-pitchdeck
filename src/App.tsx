@@ -647,9 +647,9 @@ function Ask() {
           </ul>
           <h3 className="mt">What it unlocks</h3>
           <ul className="ticks">
+            <li>Go to market and sign up our first paid users</li>
             <li>Open trials and measure trial-to-paid conversion</li>
             <li>Launch publishing and hosting for creators' games</li>
-            <li>Mobile browser support, next on our roadmap</li>
           </ul>
         </div>
       </div>
